@@ -1,0 +1,61 @@
+#!name=美团外卖净化
+#!desc=移除美团外卖开屏广告、首页弹窗/二楼/搜索轮播/角标/信息流广告与运营卡、必点榜横幅、搜索热榜、频道页/闪购页/买药页/神抢手/订单详情页广告与推荐、我的页神券与食安横幅及底部猜你喜欢
+#!author=杏九
+#!homepage=https://t.me/XinG9102
+
+host, mads.meituan.com, reject
+host, shark.dianping.com, reject
+host, shark-wm.meituan.com, reject
+host, shark-wm.sankuai.com, reject
+host, shark-mt.meituan.com, reject
+host, shark-default.meituan.com, reject
+host, mquic-mt.meituan.com, reject
+host, mquic-default.meituan.com, reject
+host, httpdns.meituan.com, reject
+host, httpdnsvip.meituan.com, reject
+host, httpdnsmultiapi.meituan.com, reject
+host, httpdnsmultiapivip.meituan.com, reject
+host, dnspod.meituan.httpdns.qcloud.com, reject
+host, dnspod.meituan.httpdns.start.qcloud.com, reject
+ip-cidr, 103.63.160.60/32, reject
+ip-cidr, 103.63.160.61/32, reject
+ip-cidr, 103.63.160.64/32, reject
+ip-cidr, 103.63.160.65/32, reject
+ip-cidr, 103.63.160.69/32, reject
+ip-cidr, 101.50.8.60/32, reject
+ip-cidr, 101.50.8.62/32, reject
+ip-cidr, 101.50.8.64/32, reject
+ip-cidr, 101.50.8.65/32, reject
+ip-cidr, 103.37.152.97/32, reject
+ip-cidr, 103.37.152.224/32, reject
+ip-cidr, 103.37.155.60/32, reject
+ip-cidr, 103.37.155.77/32, reject
+ip-cidr, 103.202.146.30/32, reject
+ip-cidr, 203.76.217.49/32, reject
+ip-cidr, 203.76.217.51/32, reject
+ip-cidr, 203.76.217.241/32, reject
+ip-cidr, 203.76.217.243/32, reject
+ip-cidr, 119.29.48.215/32, reject
+ip-cidr, 42.193.128.160/32, reject
+ip6-cidr, 2405:1480:3000:303b::303b/128, reject
+ip6-cidr, 2405:1480:3000:303c::303c/128, reject
+ip6-cidr, 2405:1480:3000:303f::303f/128, reject
+ip6-cidr, 2405:1480:3000:400b::400b/128, reject
+ip6-cidr, 2405:1480:1000:3::1e/128, reject
+ip6-cidr, 2405:1480:2000:3::5/128, reject
+
+^https?:\/\/(?:httpdns|httpdnsvip|httpdnsmultiapi|httpdnsmultiapivip|shark-wm|shark-mt|shark-default|mquic-mt|mquic-default)\.meituan\.com\/ url reject
+^https?:\/\/shark\.dianping\.com\/ url reject
+^https?:\/\/shark-wm\.sankuai\.com\/ url reject
+^http:\/\/103\.37\.155\.60\/fetch url reject
+^http:\/\/httpdns\.baidubce\.com\/v4\/resolve\?.*account_id=123697 url reject
+^http:\/\/resolvers-cn\.httpdns\.aliyuncs\.com\/185740\/ url reject
+^https?:\/\/mads\.meituan\.com\/mtwmadlog url reject-200
+^https?:\/\/(?:portal-portm|h)\.meituan\.com\/horn_ios\/mergeRequest url script-response-body https://raw.githubusercontent.com/xingjiu29/Meituan-Waimai/refs/heads/main/Meituan%20Waimai.js
+^https?:\/\/wmapi\.meituan\.com\/api\/(?:v7\/(?:openscreen|startpicture|loadInfo|poi\/search\/home\/hotlabelandhistory|poi\/order\/recommedproduct)|v6\/(?:home\/(?:bottom\/(?:tabs|resources)|topbuoy|sidebar|second\/floor|feeds\/(?:rcmdboard|tabs|mainlist)|pickup\/(?:header|list))|channel\/feeds\/(?:rcmd|tabs|list)|task\/mvpcoupon\/valid)|dsp\/getwindows|home\/message\/entrance|chat\/v1\/chatbot|search\/guide\/ranks|v13\/search\/promotionwords|v12\/order\/status|v1\/wmorder\/wmOrderDetailFeed|crossShopPurchase\/detailPage|v8\/(?:act\/getinfo|order\/getuserorders)|v10\/user\/functions\/list|shop\/common\/feed)(?:\?|$) url script-response-body https://raw.githubusercontent.com/xingjiu29/Meituan-Waimai/refs/heads/main/Meituan%20Waimai.js
+^https?:\/\/scapi\.waimai\.meituan\.com\/api\/(?:v1\/(?:vision\/(?:page|modules)\/sc-native-home2|activity\/(?:banner|dialog))|v12\/poi\/supermarket\/channelpage)(?:\?|$) url script-response-body https://raw.githubusercontent.com/xingjiu29/Meituan-Waimai/refs/heads/main/Meituan%20Waimai.js
+^https?:\/\/hcapi\.waimai\.meituan\.com\/storm\/bridge\/drug-home-page\/(?:vision-v2|feeds|poi-list-v2)(?:\?|$) url script-response-body https://raw.githubusercontent.com/xingjiu29/Meituan-Waimai/refs/heads/main/Meituan%20Waimai.js
+^https?:\/\/i\.waimai\.meituan\.com\/i\/must-try\/(?:poi_list|common_info)(?:\?|$) url script-response-body https://raw.githubusercontent.com/xingjiu29/Meituan-Waimai/refs/heads/main/Meituan%20Waimai.js
+^https?:\/\/sqt\.meituan\.com\/(?:s\/gateway\/mweb\/api\/(?:marketingPopup\/takeout|marketingResource\/show)|booking\/api\/marketing\/rewardBanner)(?:\?|$) url script-response-body https://raw.githubusercontent.com/xingjiu29/Meituan-Waimai/refs/heads/main/Meituan%20Waimai.js
+
+hostname = portal-portm.meituan.com, h.meituan.com, wmapi.meituan.com, scapi.waimai.meituan.com, hcapi.waimai.meituan.com, i.waimai.meituan.com, sqt.meituan.com, mads.meituan.com, httpdns.meituan.com, httpdnsvip.meituan.com, httpdnsmultiapi.meituan.com, httpdnsmultiapivip.meituan.com, shark.dianping.com, shark-wm.meituan.com, shark-wm.sankuai.com, shark-mt.meituan.com, shark-default.meituan.com, mquic-mt.meituan.com, mquic-default.meituan.com
