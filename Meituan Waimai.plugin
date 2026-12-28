@@ -8,7 +8,6 @@
 
 [Argument]
 hide_tab_shenquan = switch, true, tag = 隐藏底栏神券, desc = 隐藏首页底部导航栏神券标签
-hide_tab_order = switch, false, tag = 隐藏底栏订单, desc = 隐藏首页底部导航栏订单标签
 hide_mine_assets = switch, true, tag = 隐藏我的资产, desc = 隐藏我的页我的资产模块
 hide_mine_wallet = switch, true, tag = 隐藏我的钱包, desc = 隐藏我的页我的钱包模块
 hide_mine_recommend = switch, true, tag = 隐藏我的更多推荐, desc = 隐藏我的页更多推荐模块
